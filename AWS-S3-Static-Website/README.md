@@ -35,3 +35,4 @@ Look for the uploaded HTML file.
 Copy its Object URL.
 Open a new web browser and paste the Object URL.
 
+![AWS-S3-Static-Website](static_website_s3.png)
