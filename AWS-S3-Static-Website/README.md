@@ -1,3 +1,4 @@
+# S3 Static Website
 A static website on AWS S3 was created through the following steps:
 
 ### Step 1
