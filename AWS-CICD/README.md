@@ -2,17 +2,17 @@
  
 Log in to the AWS Management Console and search for CodeCommit. Click **Create repository**, name it "<repository-name>", optionally add a description, then click **Create**. The new repository is empty and shows the connection steps.
  
-2026-12-12_12-55-21.png
+![AWS-CICD](Screenshots/2026-12-12_12-55-21.png)
  
 Go to **IAM > IAM users** and click on your IAM user. Under the **Permissions** tab, click **Add permissions**, choose **Attach policies directly**, select "AWSCodeCommitFullAccess" and "AWSCodeCommitPowerUser", click **Next**, then click **Add permissions**.
 
-2026-12-12_13-02-41.png
+![AWS-CICD](Screenshots/2026-12-12_13-02-41.png)
  
 In the same IAM user, go to the **Security credentials** tab. Under "HTTPS Git credentials for AWS CodeCommit", click **Generate credentials**, then **Download credentials**.
  
 Go back to the repository, click **Add file > Create file**, and add some content. Name the file "File-1", enter an **Author name** and **Email address**, then click **Commit changes** to commit it to main.
  
-2026-12-12_13-14-28.png
+![AWS-CICD](Screenshots/2026-12-12_13-14-28.png)
  
 Click **Clone URL > Clone HTTPS**. In a terminal, run: git clone <your-codecommit-repo-clone-https-url>
 When prompted, enter the Git credentials you downloaded.
@@ -24,11 +24,11 @@ Commit and push the file:
 &nbsp;&nbsp;&nbsp;&nbsp;*git commit -m "added new file"*<br>
 &nbsp;&nbsp;&nbsp;&nbsp;*git push*
  
-2026-12-12_14-44-49.png
+![AWS-CICD](Screenshots/2026-12-12_14-44-49.png)
  
 Go back to the repository in CodeCommit and confirm that "file-v1.txt" appears next to "File-1".
  
-2026-12-12_14-45-28.png
+![AWS-CICD](Screenshots/2026-12-12_14-45-28.png)
  
 ## CI/CD pipeline - CodeBuild stage
  
