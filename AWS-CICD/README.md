@@ -6,7 +6,7 @@ Log in to the AWS Management Console and search for CodeCommit. Click **Create r
  
 Go to **IAM > IAM users** and click on your IAM user. Under the **Permissions** tab, click **Add permissions**, choose **Attach policies directly**, select "AWSCodeCommitFullAccess" and "AWSCodeCommitPowerUser", click **Next**, then click **Add permissions**.
 
-![AWS-CICD](Screenshots/2026-12-12_13-02-41.png)
+2026-12-12_13-02-41.png
  
 In the same IAM user, go to the **Security credentials** tab. Under "HTTPS Git credentials for AWS CodeCommit", click **Generate credentials**, then **Download credentials**.
  
@@ -35,13 +35,16 @@ Go back to the repository in CodeCommit and confirm that "file-v1.txt" appears n
 In AWS Management Console, go to CodeCommit, and select a repository to add the index.html file at. Click on **Create file** in **Add file**'s drop down buttons. In **Create a file**, add content to it and name the file "index.html", and fill in the information for the Author name, Email address, Commit message - optional boxes as well. Hit **Commit changes**. 
  
 In the **Clone URL** button, select **Clone HTTPS** and clone the repository to the instance and verify the files.
- 
-Screenshot 1 2026-12-12_22-02-50
+
+![AWS-CICD](Screenshots/2026-12-12_22-02-50.png)
  
 Create a buildspec.yaml file. 
 After creating the file, git add buildspec.yaml, *git commit -m "(add comment)"*, then *git push origin main*.
  
 Screenshot 2 & buildspec.yaml's contents 2026-12-12_22-20-10 (plus 13-13_13-08-08 if you want the cat output)
+
+![AWS-CICD](Screenshots/2026-12-12_22-20-10.png)
+![AWS-CICD](Screenshots/2026-13-13_13-08-08.png)
 
 *version: 0.2*
  
