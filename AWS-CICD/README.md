@@ -6,7 +6,7 @@ Log in to the AWS Management Console and search for CodeCommit. Click **Create r
  
 Go to **IAM > IAM users** and click on your IAM user. Under the **Permissions** tab, click **Add permissions**, choose **Attach policies directly**, select "AWSCodeCommitFullAccess" and "AWSCodeCommitPowerUser", click **Next**, then click **Add permissions**.
 
-2026-12-12_13-02-41.png
+![AWS-CICD](Screenshots/2026-12-12_13-02-41.png)
  
 In the same IAM user, go to the **Security credentials** tab. Under "HTTPS Git credentials for AWS CodeCommit", click **Generate credentials**, then **Download credentials**.
  
@@ -40,11 +40,9 @@ In the **Clone URL** button, select **Clone HTTPS** and clone the repository to 
  
 Create a buildspec.yaml file. 
 After creating the file, git add buildspec.yaml, *git commit -m "(add comment)"*, then *git push origin main*.
- 
-Screenshot 2 & buildspec.yaml's contents 2026-12-12_22-20-10 (plus 13-13_13-08-08 if you want the cat output)
 
 ![AWS-CICD](Screenshots/2026-12-12_22-20-10.png)
-![AWS-CICD](Screenshots/2026-13-13_13-08-08.png)
+![AWS-CICD](Screenshots/2026-12-13_13-08-08.png)
 
 *version: 0.2*
  
@@ -67,7 +65,7 @@ Screenshot 2 & buildspec.yaml's contents 2026-12-12_22-20-10 (plus 13-13_13-08-0
 
 Verify the file.
  
-Screenshot 3 2026-12-12_22-20-34
+![AWS-CICD](Screenshots/2-cicd_screenshot_3.png)
  
 Go to CodeBuild, then go to Build projects and click on the **Create project** button. 
  
@@ -79,29 +77,29 @@ Under the **Environment** section, for **Compute**, select **EC2**. Select **Man
  
 Under the **Buildspec** section, select Use a buildspec file. Then click on **Create build project**.
  
-Screenshot 4 2026-12-12_22-29-26
+![AWS-CICD](Screenshots/2026-12-12_22-29-26.png)
  
 Hit **Start build**.
  
 Once the build is completed, open the **Phase details** tab and verify that all phases show **Succeeded**.
  
-Screenshot 5 2026-12-13_13-10-18
+![AWS-CICD](Screenshots/2026-12-13_13-10-18.png)
  
 To store the build output, go to Amazon S3 and click on **Create bucket**. Give the bucket a unique name, "<bucket-name>", then create it. The bucket starts out empty.
  
-Screenshot 6 2026-12-13_13-24-03
+![AWS-CICD](Screenshots/2026-12-13_13-24-03.png)
  
 Go back to **CodeBuild** > **Build projects** > <project-name> and click **Edit**. In the **Artifacts** section, select Amazon S3 for **Type**. For **Bucket name**, select "<bucket-name>". For **Name**, enter "<project-name>". For **Artifacts packaging**, select **None**. Save the changes.
  
-Screenshot 7 2026-12-13_15-49-39
+![AWS-CICD](Screenshots/2026-12-13_15-49-39.png)
  
 Run the build again (**Start build** or **Retry build**), then check in **Phase details** that UPLOAD_ARTIFACTS shows **Succeeded**.
  
-Screenshot 8 2026-12-13_15-57-36
+![AWS-CICD](Screenshots/2026-12-13_15-57-36.png)
  
 Go to the S3 bucket, open the "<project-name>" folder and navigate to index.html. Select the file and click **Open** to view the webpage.
  
-Screenshot 9 2026-12-13_15-59-14
+![AWS-CICD](Screenshots/2026-12-13_15-59-14.png)
 
 ## CI/CD pipeline - CodeDeploy stage
 
